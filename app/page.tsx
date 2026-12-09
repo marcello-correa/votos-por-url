@@ -231,7 +231,7 @@ export default function Page() {
           </div>
 
           <span className="hero-label">
-            DADOS ABERTOS · CÂMARA DOS DEPUTADOS
+            DADOS ABERTOS
           </span>
         </div>
 
@@ -574,7 +574,7 @@ export default function Page() {
           </div>
 
           <div>
-            Painel de Votações · Projeto experimental e independente
+            Painel de Votações
           </div>
         </footer>
       </main>
