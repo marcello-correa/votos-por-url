@@ -651,3 +651,43 @@ h2 {
     animation: none !important;
   }
 }
+/* ===== Versão 2.0.1: Abstenções ===== */
+
+:root {
+  --abstencao: #a16207;
+  --abstencao-bg: #fef3c7;
+}
+
+/* Quatro categorias no placar */
+
+.placar {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Cartão de abstenções */
+
+.score-abstencao {
+  background: var(--abstencao-bg);
+  color: var(--abstencao);
+}
+
+/* Segmento da barra proporcional */
+
+.bar-abstencao {
+  background: #ca8a04;
+}
+
+/* Destaque na tabela */
+
+.vote-abstencao {
+  background: var(--abstencao-bg);
+  color: var(--abstencao);
+}
+
+/* Placar em duas colunas no celular */
+
+@media (max-width: 700px) {
+  .placar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

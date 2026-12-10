@@ -11,7 +11,7 @@ type VotoRow = {
 };
 
 type SortKey = keyof VotoRow;
-type VoteFilter = "" | "sim" | "nao" | "outros";
+type VoteFilter = "" | "sim" | "nao" | "abstencao" | "outros";
 
 function categoriaVoto(voto: string): Exclude<VoteFilter, ""> {
   const valor = (voto ?? "")
@@ -22,6 +22,11 @@ function categoriaVoto(voto: string): Exclude<VoteFilter, ""> {
 
   if (valor === "sim") return "sim";
   if (valor === "nao") return "nao";
+
+  if (valor === "abstencao" || valor === "abstencoes") {
+    return "abstencao";
+  }
+
   return "outros";
 }
 
@@ -69,17 +74,27 @@ export default function Page() {
     [rows]
   );
 
-  const placar = useMemo(() => {
-    const sim = rows.filter(r => categoriaVoto(r.tipoVoto) === "sim").length;
-    const nao = rows.filter(r => categoriaVoto(r.tipoVoto) === "nao").length;
+ const placar = useMemo(() => {
+  const sim = rows.filter(
+    r => categoriaVoto(r.tipoVoto) === "sim"
+  ).length;
 
-    return {
-      sim,
-      nao,
-      outros: rows.length - sim - nao,
-      total: rows.length,
-    };
-  }, [rows]);
+  const nao = rows.filter(
+    r => categoriaVoto(r.tipoVoto) === "nao"
+  ).length;
+
+  const abstencao = rows.filter(
+    r => categoriaVoto(r.tipoVoto) === "abstencao"
+  ).length;
+
+  return {
+    sim,
+    nao,
+    abstencao,
+    outros: rows.length - sim - nao - abstencao,
+    total: rows.length,
+  };
+}, [rows]);
 
   const filtered = useMemo(() => {
     const resultado = rows.filter(r =>
@@ -348,9 +363,10 @@ export default function Page() {
 
               <div className="placar">
                 {([
-                  { tipo: "sim", label: "Sim", total: placar.sim },
-                  { tipo: "nao", label: "Não", total: placar.nao },
-                  { tipo: "outros", label: "Outros", total: placar.outros },
+{ tipo: "sim", label: "Sim", total: placar.sim },
+{ tipo: "nao", label: "Não", total: placar.nao },
+{ tipo: "abstencao", label: "Abstenções", total: placar.abstencao },
+{ tipo: "outros", label: "Outros", total: placar.outros },
                 ] as const).map(item => (
                   <button
                     key={item.tipo}
@@ -464,10 +480,11 @@ export default function Page() {
                   value={voto}
                   onChange={e => setVoto(e.target.value as VoteFilter)}
                 >
-                  <option value="">Todos os votos</option>
-                  <option value="sim">Sim</option>
-                  <option value="nao">Não</option>
-                  <option value="outros">Outros</option>
+<option value="">Todos os votos</option>
+<option value="sim">Sim</option>
+<option value="nao">Não</option>
+<option value="abstencao">Abstenções</option>
+<option value="outros">Outros</option>
                 </select>
               </div>
 
