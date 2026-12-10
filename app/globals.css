@@ -17,11 +17,15 @@
   --nao: #b91c1c;
   --nao-bg: #fcecec;
 
+  --abstencao: #a16207;
+  --abstencao-bg: #fef3c7;
+
   --outros: #64748b;
   --outros-bg: #edf0f4;
 
   --border: #dce2e8;
   --border-soft: #e9edf1;
+
   --shadow: 0 3px 16px rgba(20, 45, 70, 0.05);
 }
 
@@ -38,8 +42,11 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+
+  font-family: ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Arial, sans-serif;
+
   -webkit-font-smoothing: antialiased;
 }
 
@@ -122,12 +129,14 @@ h2 {
   padding: 32px;
   margin-bottom: 24px;
   border-radius: 16px;
+
   background: linear-gradient(
     120deg,
     #142d46 0%,
     #193b55 65%,
     #244b6c 100%
   );
+
   color: #ffffff;
   box-shadow: 0 8px 24px rgba(20, 45, 70, 0.12);
 }
@@ -139,11 +148,14 @@ h2 {
   height: 300px;
   right: -110px;
   top: -100px;
+
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 50%;
+
   box-shadow:
     0 0 0 30px rgba(255, 255, 255, 0.025),
     0 0 0 60px rgba(255, 255, 255, 0.025);
+
   pointer-events: none;
 }
 
@@ -166,6 +178,7 @@ h2 {
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   color: #ffffff;
+  flex-shrink: 0;
 }
 
 .hero-label {
@@ -208,7 +221,10 @@ h2 {
   color: var(--ink);
   font-size: 14px;
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .input {
@@ -245,7 +261,10 @@ h2 {
   font-size: 14px;
   font-weight: 650;
   white-space: nowrap;
-  transition: background 0.15s, transform 0.1s;
+
+  transition:
+    background 0.15s,
+    transform 0.1s;
 }
 
 .button:hover:not(:disabled) {
@@ -333,7 +352,7 @@ h2 {
 
 .placar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin: 22px 0 18px;
 }
@@ -347,7 +366,10 @@ h2 {
   border-radius: 12px;
   border: 2px solid transparent;
   text-align: left;
-  transition: border-color 0.15s, transform 0.15s;
+
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
 }
 
 .score-card:hover {
@@ -362,6 +384,11 @@ h2 {
 .score-nao {
   background: var(--nao-bg);
   color: var(--nao);
+}
+
+.score-abstencao {
+  background: var(--abstencao-bg);
+  color: var(--abstencao);
 }
 
 .score-outros {
@@ -391,7 +418,7 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-/* ===== Barra proporcional ===== */
+/* ===== Barras proporcionais ===== */
 
 .proportion-bar {
   display: flex;
@@ -410,8 +437,17 @@ h2 {
   background: var(--nao);
 }
 
+.bar-abstencao {
+  background: #ca8a04;
+}
+
 .bar-outros {
   background: #94a3b8;
+}
+
+.proportion-bar > div,
+.party-bar > div {
+  flex-shrink: 0;
 }
 
 .placar-footer {
@@ -422,6 +458,46 @@ h2 {
   margin-top: 12px;
   color: var(--muted);
   font-size: 12px;
+}
+
+/* ===== Abas de visualização ===== */
+
+.view-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.view-tab {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0 4px 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.view-tab:hover {
+  color: var(--brand);
+}
+
+.view-tab.tab-active {
+  color: var(--brand);
+  font-weight: 750;
+}
+
+.view-tab.tab-active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--brand);
 }
 
 /* ===== Filtros ===== */
@@ -449,7 +525,7 @@ h2 {
   color: var(--ink);
 }
 
-/* ===== Tabela ===== */
+/* ===== Tabelas ===== */
 
 .tableWrap {
   overflow-x: auto;
@@ -516,6 +592,8 @@ h2 {
   font-weight: 800;
 }
 
+/* ===== Destaque dos votos ===== */
+
 .vote-tag {
   display: inline-block;
   padding: 5px 10px;
@@ -536,9 +614,217 @@ h2 {
   color: var(--nao);
 }
 
+.vote-abstencao {
+  background: var(--abstencao-bg);
+  color: var(--abstencao);
+}
+
 .vote-outros {
   background: var(--outros-bg);
   color: var(--outros);
+}
+
+/* ===== Análise por partido ===== */
+
+.partidos-sub {
+  margin-bottom: 0;
+}
+
+.partidos-controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mode-control {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  background: #edf0f4;
+  border-radius: 9px;
+}
+
+.mode-button {
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mode-button:hover {
+  color: var(--brand);
+}
+
+.mode-button.mode-active {
+  background: #ffffff;
+  border-color: var(--border-soft);
+  color: var(--brand);
+  box-shadow: 0 1px 4px rgba(20, 45, 70, 0.08);
+}
+
+.chart-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 14px 0;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.party-table {
+  min-width: 660px;
+}
+
+.party-table .party-name-column {
+  width: 32%;
+  min-width: 180px;
+}
+
+.party-table .numeric-column {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.party-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.party-link span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.party-link:hover {
+  text-decoration: underline;
+}
+
+.party-bar {
+  display: flex;
+  width: 100%;
+  height: 9px;
+  margin-top: 9px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e9edf1;
+}
+
+.party-number {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.party-percent {
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.numero-sim {
+  color: var(--sim);
+}
+
+.numero-nao {
+  color: var(--nao);
+}
+
+.numero-abstencao {
+  color: var(--abstencao);
+}
+
+.numero-outros {
+  color: var(--outros);
+}
+
+.zero-value {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.party-total {
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--brand);
+}
+
+.party-table tfoot th,
+.party-table tfoot td {
+  background: #edf2f7;
+  border-top: 2px solid var(--border);
+  border-bottom: none;
+  font-weight: 750;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.party-table tfoot th {
+  color: var(--brand);
+  font-size: 13px;
+}
+
+.partidos-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.methodology-note {
+  background: #f4f6f8;
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.methodology-note strong {
+  color: var(--brand);
+}
+
+.methodology-note p {
+  margin: 6px 0 0;
 }
 
 /* ===== Rodapé e utilidades ===== */
@@ -601,6 +887,7 @@ h2 {
   }
 
   .placar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
@@ -638,6 +925,63 @@ h2 {
     flex-basis: 100%;
   }
 
+  .view-tabs {
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .view-tab {
+    font-size: 13px;
+  }
+
+  .partidos-controles {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mode-control {
+    width: 100%;
+  }
+
+  .mode-button {
+    flex: 1;
+    padding: 10px 8px;
+  }
+
+  .partidos-controles .select {
+    width: 100%;
+  }
+
+  .partidos-panel .section-heading .button {
+    width: 100%;
+  }
+
+  .party-table {
+    min-width: 620px;
+  }
+
+  .party-table .party-name-column {
+    min-width: 140px;
+  }
+
+  .party-table .party-name-column,
+  .party-table tfoot th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #ffffff;
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  .party-table thead .party-name-column,
+  .party-table tfoot th:first-child {
+    background: #edf2f7;
+  }
+
+  .chart-legend {
+    gap: 8px 14px;
+  }
+
   .footer {
     flex-direction: column;
   }
@@ -649,45 +993,5 @@ h2 {
   *::after {
     transition: none !important;
     animation: none !important;
-  }
-}
-/* ===== Versão 2.0.1: Abstenções ===== */
-
-:root {
-  --abstencao: #a16207;
-  --abstencao-bg: #fef3c7;
-}
-
-/* Quatro categorias no placar */
-
-.placar {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-/* Cartão de abstenções */
-
-.score-abstencao {
-  background: var(--abstencao-bg);
-  color: var(--abstencao);
-}
-
-/* Segmento da barra proporcional */
-
-.bar-abstencao {
-  background: #ca8a04;
-}
-
-/* Destaque na tabela */
-
-.vote-abstencao {
-  background: var(--abstencao-bg);
-  color: var(--abstencao);
-}
-
-/* Placar em duas colunas no celular */
-
-@media (max-width: 700px) {
-  .placar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
